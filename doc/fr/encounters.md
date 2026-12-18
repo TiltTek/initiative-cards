@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f02da3f88252dd38d30bcd2861ff7a9d6c5e31debf96e676d369ebdd92f48344 -->
+<!-- phil-dev source-sha256=ec3fc290f784e91e8c30611a6ccb6cd4fccb0ba0e0b12345fd23a2aac1257203 -->
 # Rencontres, rondes et tours
 
 ## Une rencontre
@@ -82,7 +82,10 @@ peut voir, sous la forme d'une `InitiativeView` dont le `toArray()` lui est envo
   vaincu et s'il détient le tour.
 
 La vue du maître de jeu contient chaque combattant, chacun marqué caché ou non ; celle de n'importe qui d'autre, ou d'un
-spectateur, omet les cachés. Les événements `TurnStarted` et `CombatantJoined` disent quand le combattant est caché, pour
-qu'une application ne l'annonce pas aux joueurs.
+spectateur, omet les cachés. Les cartes restantes dans la pioche et la version n'appartiennent qu'au maître de jeu : un
+combattant caché qui pige ses cartes raccourcit la pioche et chaque changement augmente la version, alors la vue de
+n'importe qui d'autre les laisse à null plutôt que de dire qu'un combattant caché est arrivé. Les événements
+`TurnStarted` et `CombatantJoined` disent quand le combattant est caché, pour qu'une application ne l'annonce pas aux
+joueurs.
 
 `end()` clôt la rencontre : elle ne change plus, et n'a plus de tour courant.

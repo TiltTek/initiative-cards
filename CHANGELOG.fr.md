@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=291db8b9fbebddf8f5eab0b7fad30a0aee1d4175ce1c2a0f0b0552628cf827b9 -->
+<!-- phil-dev source-sha256=7a6f96ff65c0b1243d793ced31936662189825cdabac4b81a01e5ea835f5c776 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/initiative-cards` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+`View\InitiativeView::$drawPile` et `$version` acceptent maintenant null, et
+valent null dans toute vue autre que celle du maître de jeu.
+
+### Sécurité
+
+- `InitiativeTracker::view()` donnait à chacun les cartes restantes dans la pioche et la version de la rencontre : un
+  joueur qui voyait la pioche raccourcir, ou la version monter, sans qu'aucun combattant qu'on lui montrait ne pige ou
+  ne change savait qu'un combattant caché s'était joint. Seule la vue du maître de jeu les garde maintenant ; celle d'un
+  joueur ou d'un spectateur les laisse toutes deux à null (audit T-92).
 
 ## 0.1.0-alpha - 2026-11-27
 

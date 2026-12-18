@@ -44,9 +44,9 @@ A deck of the application's own — cards of a game's art, a tarot — comes wit
 
 ## Turns
 
-The combatant holding the turn, `Encounter::current()`, is the first one, in order, who holds a card, has not acted and is
-not defeated. `endTurn()` ends it, by its controller or the game master; the turn passes to the next card. Ending the turn
-of a combatant who does not hold it is refused, so that two clicks never end two turns.
+The combatant holding the turn, `Encounter::current()`, is the first one, in order, who holds a card, has not acted and
+is not defeated. `endTurn()` ends it, by its controller or the game master; the turn passes to the next card. Ending the
+turn of a combatant who does not hold it is refused, so that two clicks never end two turns.
 
 The one ending the turn may name the next one, among the combatants who have not acted and are not defeated: the
 combatant named moves right after the one ending, and the order of the others stays. When every combatant standing has
@@ -79,7 +79,9 @@ see, as an `InitiativeView` whose `toArray()` is sent to them:
   and holds the turn.
 
 The game master's view holds every combatant, each marked hidden or not; anyone else's, or a spectator's, leaves the
-hidden ones out. The `TurnStarted` and `CombatantJoined` events say when the combatant is hidden, so that an application
-does not tell the players.
+hidden ones out. The cards left in the draw pile and the version are the game master's alone: a hidden combatant drawing
+its cards shortens the pile, and every change raises the version, so anyone else's view leaves both null rather than
+tell that a hidden combatant arrived. The `TurnStarted` and `CombatantJoined` events say when the combatant is hidden,
+so that an application does not tell the players.
 
 `end()` closes the encounter: it changes no more, and has no current turn.
